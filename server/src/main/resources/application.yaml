@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: toggle-server
+  datasource:
+    url: jdbc:postgresql://localhost:5433/toggle
+    username: toggle
+    password: toggle
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

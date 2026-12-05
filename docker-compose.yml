@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: toggle-postgres
+    environment:
+      POSTGRES_DB: toggle
+      POSTGRES_USER: toggle
+      POSTGRES_PASSWORD: toggle
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toggle -d toggle"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
