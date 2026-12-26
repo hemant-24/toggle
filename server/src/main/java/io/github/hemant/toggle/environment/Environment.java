@@ -52,4 +52,7 @@ public class Environment extends BaseEntity {
     public String getApiKey() {
         return apiKey;
     }
+    public void rotateApiKey(String newApiKey) {
+        this.apiKey = newApiKey;
+    }
 }
