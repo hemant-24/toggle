@@ -106,4 +106,25 @@ public class FlagService {
         return projectRepository.findByKey(projectKey)
                 .orElseThrow(() -> new NotFoundException("Project '" + projectKey + "' not found"));
     }
+
+    public void updateConfig(String projectKey, String flagKey, String environmentKey,
+                             Boolean enabled, Integer rolloutPercentage) {
+        FlagConfig config = findConfig(projectKey, flagKey, environmentKey);
+        if (enabled != null) {
+            if (enabled) {
+                config.enable();
+            } else {
+                config.disable();
+            }
+        }
+        if (rolloutPercentage != null) {
+            config.changeRolloutPercentage(rolloutPercentage);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List<FlagConfig> getConfigs(String projectKey, String flagKey) {
+        Flag flag = getFlag(projectKey, flagKey);
+        return flagConfigRepository.findAllByFlagIdWithDetails(flag.getId());
+    }
 }
